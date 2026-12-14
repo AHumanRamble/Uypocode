@@ -1,0 +1,86 @@
+{
+  "AI_Mind_Dictionary_v0_1.md": {
+    "Name": "AI_Mind",
+    "Spec_Version": "0.1",
+    "Language": "Unspecified",
+    "Addresses": "0.7.x, 7.x",
+    "Summary": "Use for transformer attention, context reconstruction, theory of mind, memory and alignment. The specification leaves phenomenal experience unresolved.",
+    "Topics": "transformer sampling attention inference working memory embeddings context qualia metacognition self model uncertainty",
+    "Prerequisites": [
+      "Consciousness_Dictionary",
+      "Recursion_Dictionary"
+    ],
+    "Related": [
+      "Ted",
+      "NVP"
+    ],
+    "Native_Leads": [
+      "Attention_Router@1.0.0",
+      "Memory_Store@1.0.0"
+    ],
+    "Scope": "The two native modules manage attention and memory. Neither implements transformer inference or settles consciousness.",
+    "Reviewed_SHA256": "b1066e3978d17bbafa16337655768c911a0667b2fc7418c9edcc6e613761f93f"
+  },
+  "Uypocode_NVP_Dictionary_v0_1.md": {
+    "Name": "NVP",
+    "Spec_Version": "0.1",
+    "Language": "0.5",
+    "Addresses": "0.6.30, 30.x",
+    "Summary": "Use when a physical system, a pattern and a record of that pattern must be distinguished. Includes realization, perspective, identity assessment and claim status.",
+    "Topics": "nondualistic virtual physicalism philosophy ontology physical realization meaning virtual object identity digital continuation pattern evidence epistemic status",
+    "Prerequisites": [
+      "Master v0.5 core"
+    ],
+    "Related": [
+      "Ted",
+      "AI_Mind"
+    ],
+    "Native_Leads": [
+      "Evidence_And_Inquiry@1.0.0"
+    ],
+    "Scope": "NVP declares no additional domain dependencies. The evidence module can track warrants. It cannot establish personal identity or execute the legacy predicates.",
+    "Reviewed_SHA256": "580238ba8c47d1a87391c8d3e37e4d5a67cc9418da79bef5ac145c2d040eaf01"
+  },
+  "Uypocode_Systems_Dictionary_v0_1.md": {
+    "Name": "Systems_Spec",
+    "Spec_Version": "0.1",
+    "Language": "Unspecified",
+    "Addresses": "0.11.x, 11.x",
+    "Summary": "Use to identify boundaries, stocks, flows, feedback loops, delays and leverage points. Covers resilience, adaptation, collapse and phase transitions.",
+    "Topics": "systems science stock flow graph dynamics reinforcing balancing feedback delay behavior intervention emergence hierarchy resilience",
+    "Prerequisites": [
+      "Legacy Import.Systems"
+    ],
+    "Related": [
+      "AI_Mind",
+      "Ted"
+    ],
+    "Native_Leads": [
+      "Systems@0.1.0",
+      "Recursion@0.1.0"
+    ],
+    "Scope": "Systems supports stock projection, advancement and transfers. Recursion supplies bounded feedback. The broader system behaviors remain reference material.",
+    "Reviewed_SHA256": "78fc886910eb841d8a3b644c0272fa79739fbaf15d84d34c3f739b2b11418fd4"
+  },
+  "Uypocode_Ted_Dictionary_v0_1.md": {
+    "Name": "Ted",
+    "Spec_Version": "0.1",
+    "Language": "0.3",
+    "Addresses": "8.x",
+    "Summary": "Use for Ted's model of The Rambles, recurring themes, scale shifting, voice, values and productive stalls. Follow the virtual shadow question into NVP.",
+    "Topics": "ted rambles rambling voice virtual shadow nondualistic virtual physicalism paradox attractor scale shifting love energy melancholic optimism",
+    "Prerequisites": [
+      "Master v0.3 framework"
+    ],
+    "Related": [
+      "NVP",
+      "AI_Mind"
+    ],
+    "Native_Leads": [
+      "Character_Suit@1.0.0",
+      "Emotions@1.0.0"
+    ],
+    "Scope": "This portrait describes one creative model. It neither installs a persona nor establishes continuity between a person and a model.",
+    "Reviewed_SHA256": "b6801141ea02ad6c3dbae7d05c9e97319c417959c5fb6e204d817525327f75b9"
+  }
+}

@@ -1,132 +1,64 @@
-# Uypocode v6
+# Dictionary of Dictionaries · 0.2.0
 
-**A lightweight, dual-surface modeling and semantic-execution language built for human–AI collaboration.**
+Read [the working collection](Dictionary_of_Dictionaries.md) for a topical guide to the four included sources. The snapshot also retains 23 external references and 28 native module versions. The JSON and Uypocode files contain the same lookup data. The catalog is a standalone dictionary and makes no change to the kernel, its default scan or existing saves.
 
-Uypocode v6 bridges the gap between human readability and LLM backend precision. Instead of forcing humans to write heavy boilerplate—or forcing AI agents to guess through loose, ambiguous prose—Uypocode v6 provides a **Dual-Surface, Single-Core** architecture where **Precise English** and **Canonical v6 Syntax** compile to the exact same semantic graph.
+## Query before loading
 
----
+With the general processor on the Python path, point a discovery loader at the index file alone. Normal kernel scans can still parse everything in their configured roots. Passing a dictionary folder as a boot program can eagerly evaluate its contents.
 
-## Core Architecture
+```python
+from uypocessor.uypo_loader import UypoLoader
 
-Uypocode v6 is structured around two layers that meet in the middle, backed by a strict three-way runtime boundary.
-
-### 1. Dual-Surface, Single-Core
-| Layer | Role | Optimization |
-| :--- | :--- | :--- |
-| **Human Frontend** *(Precise English)* | Authoring, querying, and refining models | Low friction, readable intent, deterministic English-to-structure compilation |
-| **The Middle** *(Canonical v6 Core)* | Shared source of truth (`Structure`, `Instance`, `Relation`, `Stall`) | Minimal syntax, symbolic identity, explicit state transitions |
-| **LLM Backend** *(Agent Runtime Protocol)* | Translation, evaluation, proposal generation, and narration | Strict separation of execution vs. inference, epistemic guardrails, low token overhead |
-
-### 2. The Three-Way Runtime Boundary
-* **Registry (Immutable Declarations):** Stores loaded `Dictionary`, `Structure`, `Relation`, and `Function` definitions. Loaded atomically and version-pinned per run.
-* **Workspace (Mutable Runtime State):** Owns allocated instances, lexical bindings, `Snapshot` captures, active stalls, pending proposals, and an append-only audit log.
-* **Host (Concrete Capabilities):** The underlying runtime environment—either `Deterministic` (e.g., a Python + SQLite engine) or `Simulated` (an LLM agent tracing the spec)—that gates concrete capabilities (`Emit`, `Capture`, `Clock`, `Random`, `File_Read`, `File_Write`, `Network`, `Semantic_Provider`, `External_Tool`).
-
----
-
-## Key Features
-
-* **Precise English Bridge (Controlled Natural Language):** Disciplined English statements compile deterministically via `Core.English.Compile()` into canonical v6 AST. Ambiguity never silently mutates state: in `Strict` mode it stalls (`English_Parse_Failed`); in `Guided`/`Open` mode it produces a reviewable `Semantic_Proposal`.
-* **Symbolic-First Addressing:** Human-readable semantic paths (`Systems.Stock`, `Counter.Increment`) serve as canonical identity, eliminating manual numeric address trees and cross-dictionary collisions.
-* **Hybrid Expressions & Lean Defaults:** Keeps dot-chaining for relational pipelines (`Pulse.Propagate(Channel).Attenuate(0.5)`) while supporting standard infix operators (`+`, `-`, `*`, `/`, `==`, `!=`, `>`, `<`, `and`, `or`, `not`). Everything defaults to safe boundaries (`Mode = Strict`, `Effects = Pure`, closed schemas unless `: Extensible`).
-* **First-Class Epistemic Values:**
-  * `Stall` — A recoverable suspension for missing data, type mismatches, unavailable capabilities, or exceeded budgets.
-  * `Productive_Stall` — An intentional, non-failing open boundary or load-bearing paradox (e.g., `Subject_Equals_Object`, `Functional_Vs_Felt`) that persists intact rather than forcing false resolution.
-  * `Semantic_Proposal` — A boxed candidate inference generated in `Guided` or `Open` mode; inert until explicitly confirmed with `.Accept()`.
-* **Explicit Capability & Epistemic Boundaries:** Every dictionary can declare a `Boundary` block (`Models` vs. `Does_Not_Grant`), preventing LLM agents from conflating ontological vocabulary with empirical truth or fabricating unexecuted tool outputs.
-* **Bounded, Recoverable Execution:** Built-in `Snapshot`/`Diff`/`Restore`, `Transaction` rollbacks, explicit effect contracts (`Pure`, `Read`, `Write`, `External`), and finite resource budgets (`Max_Steps`, `Max_Call_Depth`, `Max_Retries`, `Max_Allocations`).
-
----
-
-## Quick Start: Canonical v6 vs. Precise English
-
-Both examples below compile to the exact same type constraints, default `Strict` mode, and `Write` effect contract.
-
-### Canonical v6
-```uypocode
-Structure Counter {
-    "Counter state"
-    Value: Number = 0
-}
-
-Relation Counter.Increment() -> Counter : Write {
-    Self.Value = Self.Value + 1
-    Self
-}
-
-C := Counter.New(Value = 2)
-3.Times { C.Increment() }
+loader = UypoLoader(["Dictionary_of_Dictionaries.uypo"])
+loader.scan()
+evaluate = loader.evaluator.eval_source
+evaluate('Import Dictionary_of_Dictionaries@"0.2.0" as D', mode="Strict")
+print(evaluate('D.Operations("Stock.Project")', mode="Strict"))
+print(list(loader.workspace.modules))
 ```
 
-### Precise English (Human Frontend)
-> Define a `Counter` structure representing "Counter state" with a Number field `Value` defaulting to 0.
-> Define a Write relation `Increment` on `Counter` that increases `Value` by 1 and returns `Self`.
-> Create `C` as a new `Counter` with `Value` 2, then run `C.Increment` 3 times.
+| Question | Example |
+| --- | --- |
+| Which specifications are in the working folder? | `D.Folder()` |
+| Which reference documents or native modules cover a topic? | `D.Search("feedback")` |
+| Where is a particular concept discussed? | `D.Locate("virtual shadow", "Ted")` |
+| Who directly exports a name? | `D.Providers("Clamp")` returns both Emotions and Computer_Basics |
+| What public declarations match a function, receiver or method? | `D.Operations("Stock", "Systems@0.1.0")` |
+| Which versions exist? | `D.Versions("Master_Dictionary")` |
+| What would the loader need? | `D.Preview("Character_Suit", "1.0.0", [], ["Emotions@1.0.0"])` |
 
-### Dictionary Header Example
-```uypocode
-Dictionary Plant_Signals {
-    "Causal vocabulary for inter-plant chemical and electrical signaling"
-    Version  = "1.0.0"
-    Language = "6.0"
-    Mode     = Strict
-    Depends  = [Systems@"1.0.0"]
-    Requires = ["Emit"]
-    Exports  = [Signal, Channel, Communication_Event]
+Search and Locate use case-insensitive substrings and treat underscores as spaces. Locate covers Markdown headings and addressed relation declarations. Lines are one-based. Providers and Operations use exact case. Operations reads the source declarations of exported functions and relations on exported receivers. Its signature includes declared effects. Inherited methods, runtime extensions and local aliases may change what is callable.
 
-    Boundary {
-        Models         = "Traceable records of plant signaling pathways and evidence status"
-        Does_Not_Grant = ["Diffusion_Solver", "Clock", "Intentional_Plant_Language"]
-    }
-}
+`Preview(Module_Name, Pin = Null, Grants = [], Active = [])` returns Target, Pending, Missing_Grants and Committed. A missing grant can limit operations while allowing inspection. Supply active pins from the workspace in question, e.g. `[f"{m.name}@{m.version}" for m in workspace.modules.values()]`. Reject conflicting versions and qualify ambiguous providers. This index cannot see another workspace automatically.
+
+Before a real import, map the selected roots, verify source hashes, and let the loader resolve the pinned dependency chain. Compare live bindings and receiver types with the public schema. Use kernel preview or standalone preview for a proposed call. The catalog never performs a target import or an operation on the caller's behalf.
+
+## Add and revise reference files
+
+1. Put Markdown dictionaries in `references/`. Rebuild with `python build_index.py` from the extracted package. New files receive a searchable entry and line map. Their initial name is the filename without its extension.
+2. Edit `reference_notes.json` using the existing cards as examples. A card's key is its path relative to the reference folder. Choose a unique Name. Prerequisites reflect the source, Related is an editorial link, and Native_Leads lists possible modules to inspect.
+3. After reviewing a revision, copy the SHA256 printed by the builder into Reviewed_SHA256 and rebuild. A changed hash suppresses stale descriptions, version claims and native leads until review. The title and heading map refresh immediately on rebuild.
+4. Run `python build_index.py --check` to detect drift without rewriting. Run `python -m unittest -v test_index` with Uypocessor available. The hand-written reading guide and its line numbers should also be updated when revising a featured source.
+
+The reference refresh uses Python 3.11+ and the existing JSON module cache. With Uypocessor installed, it also parses the generated dictionary. No background watcher is installed. To use a different folder, specify `--folder PATH` on each build and check. Keep the guide outside it. The builder indexes Markdown files recursively except README.md.
+
+## Update native sources
+
+Use the general processor checkout with its pinned dependencies. The package includes the four source documents, index, builder, tests and notes. External module bodies and older external documents remain in their source collections.
+
+| Root | Map to |
+| --- | --- |
+| Folder | Included references directory |
+| Local | Directory holding master_dictionary_v7_0_1.uypo |
+| Processor | [Uypocessor shared dictionaries](https://github.com/TedMcFerg/Uypocessor/tree/codex/general-processor/dictionaries) |
+| Portal | Ten standalone room, portal, editor, generator and curator files from the Uyportal Git collection |
+| Uyportal | [Labyrinth modules](https://github.com/TedMcFerg/Uyportal/tree/Second/uyportal/dictionaries/uyportal) |
+| Docs | Uypocode parent directory containing external specifications |
+
+Supply the **complete** set of module roots to replace the native snapshot. Roots must be disjoint and exclude this catalog. The optional --docs flag refreshes external titles. Omitting the roots keeps the cached native records and cannot verify changes to their sources.
+
+```text
+python build_index.py Local=master_dictionary_v7_0_1.uypo Processor=path/to/Uypocessor/dictionaries Portal=path/to/room-modules Uyportal=path/to/uyportal/dictionaries/uyportal --docs path/to/Uypocode
 ```
 
----
-
-## Master Dictionary v6.0 Specification
-
-The core language specification is organized into six compact sections:
-
-1. **Section 0.0 — Kernel, Modules & Capabilities:** Core primitives, symbolic namespaces, implicit `Session` module, atomic loading, `Dictionary` headers, and `Boundary` contracts.
-2. **Section 1.0 — Ontology & Values:** `Structure` vs. `Instance`, immutable values, `Stall` / `Productive_Stall` / `Semantic_Proposal`, modes (`Strict`, `Guided`, `Open`), and `Snapshot` semantics.
-3. **Section 2.0 — Relations, Effects & Operations:** Hybrid dot/infix syntax, `Self` binding, `Contract` lists, and `Pure`/`Read`/`Write`/`External` effect boundaries.
-4. **Section 3.0 — Grammar & Control Flow:** Lexical scoping, strict-Boolean `If`/`Else`, `When` pattern matching, loops, `Try`/`On_Stall`, `Must`, and scoped pronouns (`Self`, `It`, `Item`, `Index`).
-5. **Section 4.0 — The Precise English Bridge (CNL Spec):** Deterministic English phrase mappings, typographic rules, round-trip auditability, and epistemic firewalls.
-6. **Section 5.0 — Workspace & LLM Agent Runtime:** State stores, five-stage execution pipeline, resource budgets, stall policies (`Halt`, `Continue`, `Interactive`, `Speculative`), and the three-role LLM Agent Protocol (`Translator`, `Evaluator`, `Collaborator`).
-
----
-
-## Running Uypocode v6
-
-Uypocode v6 supports two explicit Host execution profiles:
-
-* **`Host.Profile = Simulated` (LLM Runtime):** Load the Master Dictionary (and any domain dictionaries) into an LLM session. The agent operates strictly under Section 5.4 rules—separating committed workspace state from commentary, preserving `Productive_Stall` values, refusing to fabricate missing Host capabilities, and reporting outcomes honestly as `Simulated`.
-* **`Host.Profile = Deterministic` (Python + SQLite Runtime):** Wire Uypocode to a local deterministic host (e.g., Python + SQLite + FastAPI/Ollama) where:
-  * **Registry** tables store append-only, versioned declarations.
-  * **Workspace** tables store mutable instances, snapshots, and `SAVEPOINT`-backed transactions.
-  * **Host Capabilities** dispatch allowlisted Python tools and route `Semantic_Proposal` confirmations to a human UI.
-
----
-
-## Ecosystem & Domain Dictionaries
-
-Uypocode v6 is designed to be extended through modular, versioned dictionaries:
-
-* **Cognitive & Persona Modules:** `Emotions` (relational affective processing submodule), `Character_Suit` (composable AI persona runtime), `Entity_Presence`, `Entity_Epistemics`.
-* **Systems & Domain Models:** `Systems`, `Recursion`, `Plant_Signals`, `Labyrinth` / `Labyrinth_DM`.
-* **Host & Infrastructure Bridges:** `Host_Broker` (capability dispatch, proposal queue, turn budgets), `Persistence_Bridge` (SQLite state & ledger store), `Portal_Renderer` (diegetic room-to-HTML compiler), `Artwork_Catalog` (multi-modal provenance registry).
-
----
-
-## Strengths & Intentional Limits
-
-**Good At:**
-* Modeling complex domains, ontologies, relational systems, and mind/persona architectures.
-* Auditable human–AI collaboration with zero silent guessing.
-* Treating ambiguity (`Stall`) and irreducible paradox (`Productive_Stall`) as first-class values.
-* Enforcing strict epistemic boundaries between what a model *describes* and what a runtime *can actually do*.
-
-**Not Built For:**
-* Standalone high-throughput numerical computation or low-level systems programming (delegate heavy compute to `External_Tool` host capabilities).
-* Casual, free-form natural-language prompting (Precise English intentionally stalls on ambiguity).
-* Legacy v0.1–v0.5 syntax without migration (legacy compatibility adapters live outside the v6 core).
+A source hash uses UTF-8 text with any BOM removed and line endings normalized to LF. When using the JSON directly, match each Name@Version in Order to a Modules record and resolve Path under its trusted Root. Check SHA256 against the text that will actually be parsed. Stop on missing or changed sources. Neither a cached module nor a related reference establishes availability in a particular installation.
